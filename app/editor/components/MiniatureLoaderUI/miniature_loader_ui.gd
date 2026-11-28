@@ -73,7 +73,7 @@ func _build_ui() -> void:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in ['left', 'top', 'right', 'bottom']:
 		margin.add_theme_constant_override('margin_' + side, 12)
-	add_child(margin)
+	preload("res://editor/editor_ui.gd").add_ui_root(self).add_child(margin)
 
 	var box := VBoxContainer.new()
 	box.add_theme_font_override('font', FONT)
@@ -120,7 +120,7 @@ func _build_ui() -> void:
 	var modal_layer := CanvasLayer.new()
 	modal_layer.layer = 30
 	add_child(modal_layer)
-	modal_layer.add_child(_drop_card)
+	preload("res://editor/editor_ui.gd").add_ui_root(modal_layer).add_child(_drop_card)
 	_drop_card.browse_requested.connect(_open_dialog)
 
 

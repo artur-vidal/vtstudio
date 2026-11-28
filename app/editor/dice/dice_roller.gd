@@ -50,7 +50,8 @@ func _ready() -> void:
 	launcher.tooltip_text = 'Rolar dados'
 	launcher.focus_mode = Control.FOCUS_NONE
 	launcher.pressed.connect(open)
-	add_child(launcher)
+	var ui_root := preload("res://editor/editor_ui.gd").add_ui_root(self)
+	ui_root.add_child(launcher)
 	launcher.custom_minimum_size = Vector2(48, 48)
 	launcher.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	launcher.offset_left = -60
@@ -59,7 +60,7 @@ func _ready() -> void:
 	launcher.offset_bottom = 60
 	screen = Control.new()
 	screen.name = "DiceScreen"
-	add_child(screen)
+	ui_root.add_child(screen)
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen.mouse_filter = Control.MOUSE_FILTER_STOP
 	var background := ColorRect.new()

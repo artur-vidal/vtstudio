@@ -12,7 +12,7 @@ func _ready() -> void:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in ['left', 'top', 'right', 'bottom']:
 		margin.add_theme_constant_override('margin_' + side, 16)
-	add_child(margin)
+	preload("res://editor/editor_ui.gd").add_ui_root(self).add_child(margin)
 	_toasts = VBoxContainer.new()
 	_toasts.alignment = BoxContainer.ALIGNMENT_END
 	_toasts.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

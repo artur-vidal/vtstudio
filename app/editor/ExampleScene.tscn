@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b5twx6pxx6p24"]
 
+[ext_resource type="Script" path="res://editor/editor_ui.gd" id="10_ui"]
 [ext_resource type="PackedScene" uid="uid://2lf6ir5c2sd2" path="res://editor/components/NavigationCamera/NavigationCamera.tscn" id="1_ff3ga"]
 [ext_resource type="PackedScene" uid="uid://dmae4dybo3bbo" path="res://editor/example_assets/castle_dungeon.glb" id="3_8vv83"]
 [ext_resource type="Script" uid="uid://c16xy484cjfwt" path="res://editor/components/MiniatureSpawner/miniature_spawner.gd" id="3_d2pi1"]
@@ -75,6 +76,9 @@ script = ExtResource("4_8vv83")
 script = ExtResource("9_removal")
 
 [node name="DiceRoller" parent="." unique_id=1324780210 instance=ExtResource("8_dice")]
+
+[node name="EditorUI" type="Node" parent="."]
+script = ExtResource("10_ui")
 
 [connection signal="load_progress" from="Cena Principal/MiniatureSpawner" to="MiniatureLoaderUI" method="show_progress"]
 [connection signal="miniature_spawned" from="Cena Principal/MiniatureSpawner" to="MiniatureLoaderUI" method="show_loaded"]
