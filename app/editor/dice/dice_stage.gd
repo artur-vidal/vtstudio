@@ -131,7 +131,7 @@ func throw_result(result: Dictionary) -> void:
 	_reflow()
 	for i in bodies.size():
 		bodies[i].position.x = targets[i].origin.x - 1.0
-		bodies[i].position.z = targets[i].origin.z - 1.0
+		bodies[i].position.z = move_toward(targets[i].origin.z, 0.0, camera.size * 0.16)
 	elapsed = 0
 
 static func face_basis(data: Dictionary, value: int) -> Basis:
