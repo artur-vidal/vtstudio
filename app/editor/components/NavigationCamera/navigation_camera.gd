@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 
 	# Velocidade alvo (horizontal + vertical)
 	var input := Input.get_vector("cam_left", "cam_right", "cam_forwards", "cam_backwards")
-	var target_velocity := basis * Vector3(input.x, 0.0, input.y) * pan_speed
+	var target_velocity := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, rotation.y) * pan_speed
 
 	if Input.is_action_pressed("cam_raise"):
 		target_velocity.y = vertical_speed
