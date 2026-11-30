@@ -2,6 +2,8 @@ extends Node
 
 const FADE_DURATION := 0.2
 const UI_ROOTS := &"editor_ui_roots"
+const HIDDEN_HUD := &"editor_hidden_hud"
+const OUTLINE_OBJECTS := &"editor_outline_objects"
 
 var _shown := true
 var _fade: Tween
@@ -21,6 +23,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	_shown = not _shown
+	if _shown:
+		remove_from_group(HIDDEN_HUD)
+	else:
+		add_to_group(HIDDEN_HUD)
+	get_tree().call_group(OUTLINE_OBJECTS, &"_refresh_visual_state")
 	if _fade:
 		_fade.kill()
 	_fade = create_tween().set_parallel(true)

@@ -1,72 +1,75 @@
 [gd_scene format=3 uid="uid://b5twx6pxx6p24"]
 
-[ext_resource type="Script" path="res://editor/editor_ui.gd" id="10_ui"]
 [ext_resource type="PackedScene" uid="uid://2lf6ir5c2sd2" path="res://editor/components/NavigationCamera/NavigationCamera.tscn" id="1_ff3ga"]
-[ext_resource type="PackedScene" uid="uid://dmae4dybo3bbo" path="res://editor/example_assets/castle_dungeon.glb" id="3_8vv83"]
+[ext_resource type="PackedScene" uid="uid://bswrvpsdumwb0" path="res://editor/example_assets/pbr_shadowkin_mage_rigged.glb" id="3_asj8p"]
 [ext_resource type="Script" uid="uid://c16xy484cjfwt" path="res://editor/components/MiniatureSpawner/miniature_spawner.gd" id="3_d2pi1"]
 [ext_resource type="Script" uid="uid://banbv7d3dxu0q" path="res://editor/components/MiniatureLoaderUI/miniature_loader_ui.gd" id="4_8vv83"]
-[ext_resource type="PackedScene" uid="uid://crxbv1tkeujs4" path="res://editor/example_assets/dungeon_test_trim_sheet.glb" id="4_bm3vh"]
+[ext_resource type="PackedScene" uid="uid://5tdox6kgxdor" path="res://editor/example_assets/mastercraft_mithril_armor_set_for_beyond_skyrim2.glb" id="4_j8c6f"]
 [ext_resource type="Script" uid="uid://b41qjmjeni1n1" path="res://editor/components/LocalModelObject/local_model_object.gd" id="5_h4k5c"]
-[ext_resource type="PackedScene" uid="uid://b50c6he0xli0x" path="res://editor/example_assets/warlord-the-last-conqueror/source/WARLORD.glb" id="6_pwq6d"]
-[ext_resource type="PackedScene" uid="uid://cevbclf2brt2c" path="res://editor/example_assets/prisoner_in_stripes.glb" id="7_pwq6d"]
+[ext_resource type="PackedScene" uid="uid://bwmdnsbnycina" path="res://editor/example_assets/maki_archer.glb" id="5_xbvtv"]
+[ext_resource type="PackedScene" uid="uid://cy5077omblvvo" path="res://editor/example_assets/ophanim_angel.glb" id="6_isivc"]
+[ext_resource type="PackedScene" uid="uid://dgsiokgxlth7g" path="res://editor/example_assets/rugged_mountain_landscape.glb" id="7_h4k5c"]
 [ext_resource type="PackedScene" path="res://editor/dice/DiceRoller.tscn" id="8_dice"]
 [ext_resource type="Script" uid="uid://c1jqrymxnv7pk" path="res://editor/components/MiniatureSpawner/miniature_removal.gd" id="9_removal"]
+[ext_resource type="Script" uid="uid://jtosqsum2nfn" path="res://editor/editor_ui.gd" id="10_ui"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d2pi1"]
-sky_top_color = Color(0.14483434, 0.16619748, 0.20895728, 1)
-sky_horizon_color = Color(0.26152658, 0.26995528, 0.28787804, 1)
-ground_bottom_color = Color(0.0721915, 0.084543176, 0.113474555, 1)
-ground_horizon_color = Color(0.26152658, 0.26995528, 0.28787804, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xbvtv"]
+sky_top_color = Color(0.26684952, 0.45015174, 0.7136413, 1)
+sky_horizon_color = Color(0.6069354, 0.6654177, 0.71097267, 1)
+ground_bottom_color = Color(0.14163584, 0.19226268, 0.1109932, 1)
+ground_horizon_color = Color(0.6069354, 0.6654177, 0.71097267, 1)
 
-[sub_resource type="Sky" id="Sky_8vv83"]
-sky_material = SubResource("ProceduralSkyMaterial_d2pi1")
+[sub_resource type="Sky" id="Sky_isivc"]
+sky_material = SubResource("ProceduralSkyMaterial_xbvtv")
 
-[sub_resource type="Environment" id="Environment_bm3vh"]
+[sub_resource type="Environment" id="Environment_37vd8"]
 background_mode = 2
-sky = SubResource("Sky_8vv83")
+sky = SubResource("Sky_isivc")
 tonemap_mode = 2
 ssao_enabled = true
+glow_enabled = true
 
 [node name="ExampleScene" type="Node3D" unique_id=1820660532]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=54029739]
-environment = SubResource("Environment_bm3vh")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1317960843]
+environment = SubResource("Environment_37vd8")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=196001645]
-transform = Transform3D(0.9952274, -0.056110676, 0.07983742, 0, 0.8181497, 0.57500523, -0.0975829, -0.572261, 0.814245, 0, 0, 0)
-light_color = Color(0.7312588, 0.9999997, 0.9760607, 1)
-light_energy = 2.0
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=281760341]
+transform = Transform3D(0.07149749, -0.3574508, 0.93119115, 0, 0.9335804, 0.35836795, -0.99744076, -0.02562241, 0.06674866, 0, 0, 0)
+light_color = Color(1, 1, 0.81960785, 1)
+light_energy = 4.0
 shadow_enabled = true
-directional_shadow_max_distance = 119.0
 
 [node name="Cena Principal" type="Node3D" parent="." unique_id=482997075]
-
-[node name="NavigationCamera" parent="Cena Principal" unique_id=992210718 instance=ExtResource("1_ff3ga")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.564434, -1.6508255, 19.104967)
 
 [node name="MiniatureSpawner" type="Node" parent="Cena Principal" unique_id=1817935035]
 script = ExtResource("3_d2pi1")
 ground_height = 0.05
 max_spawn_distance = 15.0
 
-[node name="Sketchfab_Scene" parent="Cena Principal" unique_id=1637924647 instance=ExtResource("3_8vv83")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
-
-[node name="Sketchfab_Scene2" parent="Cena Principal" unique_id=1394175243 instance=ExtResource("4_bm3vh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.063034, 0, 0)
-
-[node name="Guerreiro" type="StaticBody3D" parent="Cena Principal" unique_id=1077550762]
-transform = Transform3D(0.33039042, 0, -0.9438444, 0, 1, 0, 0.9438444, 0, 0.33039042, 4.3713074, -3.3537974, -4.0256815)
+[node name="Mago" type="StaticBody3D" parent="Cena Principal" unique_id=268588650]
+transform = Transform3D(0.5814023, 0, 0.8136163, 0, 1, 0, -0.8136163, 0, 0.5814023, -52.826, 0.025, -37.687)
 script = ExtResource("5_h4k5c")
-scene = ExtResource("6_pwq6d")
-scale_multiplier = Vector3(2.8, 2.8, 2.8)
+scene = ExtResource("3_asj8p")
 metadata/_custom_type_script = "uid://b41qjmjeni1n1"
 
-[node name="Prisioneira" type="StaticBody3D" parent="Cena Principal" unique_id=1939349093]
-transform = Transform3D(-0.9442584, 0, 0.32920545, 0, 1, 0, -0.32920545, 0, -0.9442584, -4.7828484, -2.9085858, 3.3725667)
+[node name="Guerreiro" type="StaticBody3D" parent="Cena Principal" unique_id=712717743]
+transform = Transform3D(1.4901161e-07, 0, -1, 0, 1, 0, 1, 0, 1.4901161e-07, -47.891, 0.475, -34.669)
 script = ExtResource("5_h4k5c")
-scene = ExtResource("7_pwq6d")
-scale_multiplier = Vector3(2.5, 2.5, 2.5)
+scene = ExtResource("4_j8c6f")
+metadata/_custom_type_script = "uid://b41qjmjeni1n1"
+
+[node name="Arqueira" type="StaticBody3D" parent="Cena Principal" unique_id=1952844031]
+transform = Transform3D(0.6405504, 0, 0.76791614, 0, 1, 0, -0.76791614, 0, 0.6405504, -51.756, 0.45, -32.419)
+script = ExtResource("5_h4k5c")
+scene = ExtResource("5_xbvtv")
+metadata/_custom_type_script = "uid://b41qjmjeni1n1"
+
+[node name="Anjo" type="StaticBody3D" parent="Cena Principal" unique_id=208154180]
+transform = Transform3D(-0.2805427, -0.5, 0.8193265, -0.61330974, 0.74999994, 0.24769184, -0.73834085, -0.43301266, -0.5170618, 62.635483, 11.480841, 21.322384)
+script = ExtResource("5_h4k5c")
+scene = ExtResource("6_isivc")
+scale_multiplier = Vector3(5, 5, 5)
 metadata/_custom_type_script = "uid://b41qjmjeni1n1"
 
 [node name="MiniatureLoaderUI" type="CanvasLayer" parent="." unique_id=1531929411]
@@ -77,8 +80,14 @@ script = ExtResource("9_removal")
 
 [node name="DiceRoller" parent="." unique_id=1324780210 instance=ExtResource("8_dice")]
 
-[node name="EditorUI" type="Node" parent="."]
+[node name="EditorUI" type="Node" parent="." unique_id=1420172668]
 script = ExtResource("10_ui")
+
+[node name="NavigationCamera" parent="." unique_id=992210718 instance=ExtResource("1_ff3ga")]
+transform = Transform3D(-4.9567607e-08, -0.5, 0.8660254, 2.1855692e-08, 0.8660254, 0.5, -1, 4.3711385e-08, -3.1998958e-08, -40.931496, 2.4961872, -41.78981)
+
+[node name="Sketchfab_Scene" parent="." unique_id=979853359 instance=ExtResource("7_h4k5c")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.0969028, 0, -4.78528)
 
 [connection signal="load_progress" from="Cena Principal/MiniatureSpawner" to="MiniatureLoaderUI" method="show_progress"]
 [connection signal="miniature_spawned" from="Cena Principal/MiniatureSpawner" to="MiniatureLoaderUI" method="show_loaded"]

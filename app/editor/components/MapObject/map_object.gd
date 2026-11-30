@@ -1,6 +1,8 @@
 class_name MapObject
 extends StaticBody3D
 
+const EditorUI = preload("res://editor/editor_ui.gd")
+
 ## Estado visual do objeto. Usado pelo outline das miniaturas.
 enum VisualState { IDLE, HOVER, DRAG }
 
@@ -39,6 +41,7 @@ var _rotation_indicator: MiniatureRotationIndicator
 
 
 func _ready() -> void:
+	add_to_group(EditorUI.OUTLINE_OBJECTS)
 	# Acompanha a câmera depois da navegação e de suas suavizações.
 	process_priority = 100
 	input_ray_pickable = true
@@ -265,10 +268,11 @@ func _notification(what: int) -> void:
 
 func _refresh_visual_state() -> void:
 	var state := VisualState.IDLE
-	if _dragging:
-		state = VisualState.DRAG
-	elif _hovering:
-		state = VisualState.HOVER
+	if not get_tree().has_group(EditorUI.HIDDEN_HUD):
+		if _dragging:
+			state = VisualState.DRAG
+		elif _hovering:
+			state = VisualState.HOVER
 	if state == _visual_state:
 		return
 	_visual_state = state
